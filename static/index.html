@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Content OS</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div><strong>Content OS</strong><span>Gabriel · YouTube</span></div>
+      </div>
+      <div id="workspace-switcher" class="workspace-switcher">
+        <button id="workspace-trigger" class="workspace-trigger" type="button" aria-haspopup="true" aria-expanded="false">Geral</button>
+        <div id="workspace-menu" class="workspace-menu hidden">
+          <div id="workspace-list" class="workspace-list"></div>
+          <a href="http://127.0.0.1:8766/" class="workspace-item workspace-item-link">Instagram</a>
+          <form id="workspace-new-form" class="workspace-new-form">
+            <input id="workspace-new-name" type="text" placeholder="Novo workspace" maxlength="100" autocomplete="off">
+            <button class="button primary small" type="submit">+ Novo workspace</button>
+          </form>
+        </div>
+      </div>
+      <nav aria-label="Navegação principal">
+        <button class="nav-item active" data-view="news"><span class="nav-glyph">N</span>Novidades</button>
+        <button class="nav-item" data-view="kanban"><span class="nav-glyph">P</span>Pipeline</button>
+        <button class="nav-item" data-view="references"><span class="nav-glyph">R</span>Referências</button>
+        <button class="nav-item" data-view="lab"><span class="nav-glyph">L</span>YouTube Lab</button>
+        <button class="nav-item" data-view="history"><span class="nav-glyph">H</span>Histórico</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="live-line"><i></i><span>Coletor ativo</span></div>
+        <p>Consulta os canais a cada 15 minutos.</p>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SISTEMA INTERNO DE CONTEÚDO</p>
+          <h1 id="page-title">Novidades monitoradas</h1>
+        </div>
+        <div class="top-actions">
+          <label class="search"><span>/</span><input id="search" type="search" placeholder="Buscar título ou canal"></label>
+          <button id="collect-now" class="button secondary">Raspar agora</button>
+        </div>
+      </header>
+
+      <section class="stats-strip" aria-label="Resumo do pipeline">
+        <div><span>Novos</span><strong id="stat-inbox">0</strong></div>
+        <div><span>Em produção</span><strong id="stat-production">0</strong></div>
+        <div><span>Para revisar</span><strong id="stat-review">0</strong></div>
+        <div><span>Prontos</span><strong id="stat-ready">0</strong></div>
+        <div class="last-sync"><span>Última raspagem</span><strong id="last-check">aguardando</strong></div>
+      </section>
+
+      <section id="news-view" class="view active">
+        <div class="section-title news-heading"><div><span>RADAR AUTOMÁTICO</span><h2>O que acabou de sair</h2></div><p>Novos uploads entram aqui automaticamente. Assista à fonte, avalie e envie as melhores oportunidades ao pipeline.</p></div>
+        <div class="news-toolbar">
+          <div class="sync-badge"><i></i><div><strong>Monitoramento contínuo</strong><span>Tela atualiza a cada 15 segundos · canais a cada 15 minutos</span></div></div>
+          <label>Canal<select id="news-channel"><option value="">Todos os canais</option></select></label>
+        </div>
+        <div id="news-feed" class="news-feed"></div>
+      </section>
+
+      <section id="kanban-view" class="view">
+        <form id="url-form" class="capture-bar">
+          <div class="capture-number">01</div>
+          <div class="capture-copy"><strong>Adicionar referência</strong><span>Cole um vídeo avulso de qualquer canal do YouTube.</span></div>
+          <input id="video-url" type="url" required placeholder="https://youtube.com/watch?v=..." autocomplete="off">
+          <label class="toggle"><input id="auto-process" type="checkbox"><span></span>Processar agora</label>
+          <button class="button primary" type="submit">Adicionar</button>
+        </form>
+
+        <div class="mode-notice">
+          <strong>Worker automático ativo</strong>
+          <span>Ao aprovar, o Claude Code processa automaticamente via pipeline de 6 estágios com MCP confinado. Uma produção por vez.</span>
+        </div>
+
+        <div class="board-toolbar">
+          <div><strong>Fluxo principal</strong><span id="board-count">0 cards visíveis</span></div>
+          <button id="show-archive" class="text-button">Ver rejeitados e erros</button>
+        </div>
+        <div id="board" class="board" aria-label="Quadro Kanban"></div>
+        <section id="archive-panel" class="archive-panel hidden">
+          <div class="section-title"><div><span>ARQUIVO</span><h2>Rejeitados e falhas</h2></div><button id="close-archive" class="text-button">Fechar</button></div>
+          <div id="archive-list" class="archive-list"></div>
+        </section>
+      </section>
+
+      <section id="references-view" class="view">
+        <div class="section-title"><div><span>BIBLIOTECA EDITORIAL</span><h2>Canais e referências</h2></div><p>Os canais monitorados e as oportunidades mais interessantes de cada um, sempre com acesso ao vídeo original.</p></div>
+        <form id="source-form" class="source-form">
+          <input id="source-label" required placeholder="Nome do canal">
+          <input id="source-channel-id" required placeholder="Channel ID (UC...)" spellcheck="false">
+          <input id="source-url" required type="url" placeholder="URL pública do canal">
+          <button class="button primary" type="submit">Adicionar canal</button>
+        </form>
+        <div id="sources-list" class="sources-table"></div>
+        <div class="section-title compact"><div><span>OPORTUNIDADES POR CANAL</span><h2>Conteúdos interessantes</h2></div><p>Ordenados por score editorial e velocidade de demanda.</p></div>
+        <div id="reference-library" class="reference-library"></div>
+      </section>
+
+      <section id="lab-view" class="view">
+        <div class="section-title"><div><span>YOUTUBE INTELLIGENCE</span><h2>YouTube Lab</h2></div><p>Avalia a estrutura do pacote e, quando encontra referências relacionadas, acrescenta sinais dos canais monitorados sem copiá-los.</p></div>
+        <div class="lab-layout">
+          <form id="lab-form" class="lab-form">
+            <label>Partir de uma pauta do radar<select id="lab-item"><option value="">Escolher depois / tema livre</option></select></label>
+            <label>Tema ou palavra-chave principal<input id="lab-topic" required maxlength="200" placeholder="Ex.: agentes de IA para produtividade"></label>
+            <label>Título proposto<input id="lab-title" maxlength="200" placeholder="Escreva o título que quer testar"></label>
+            <label>Descrição proposta<textarea id="lab-description" maxlength="10000" placeholder="Cole ou escreva a abertura da descrição"></textarea></label>
+            <button class="button primary" type="submit">Analisar pacote</button>
+            <p class="lab-note">Sem correspondência no corpus, a pontuação é explicitamente heurística. Com evidência relacionada, também considera score editorial e visualizações por dia. Não garante desempenho.</p>
+          </form>
+          <div id="lab-result" class="lab-result empty-lab"><div><strong>Seu diagnóstico aparecerá aqui</strong><span>Selecione uma pauta ou informe um tema para receber palavras-chave, feedback e alternativas.</span></div></div>
+        </div>
+      </section>
+
+      <section id="history-view" class="view">
+        <div class="section-title"><div><span>RASTREABILIDADE</span><h2>Histórico de decisões</h2></div><p>Cada mudança de status fica registrada no SQLite.</p></div>
+        <div id="events-list" class="events-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="detail-drawer" class="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" tabindex="-1" inert>
+    <button id="drawer-close" class="drawer-close" aria-label="Fechar">×</button>
+    <div id="drawer-content"></div>
+  </aside>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "content-os",
+  "version": "0.6.4",
+  "private": true,
+  "description": "Content OS local para pesquisa e produção editorial no YouTube",
+  "scripts": {
+    "test": "python -m unittest discover -s tests -v",
+    "test:ui": "node tests/test_ui_browser.js && node tests/test_ui_concurrency.js && node tests/test_ui_dirty_drawer.js && node tests/test_ui_lab.js && node tests/test_ui_patch.js && node tests/test_ui_transitions.js"
+  },
+  "devDependencies": {
+    "playwright": "1.62.0"
+  }
+}

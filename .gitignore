@@ -1,0 +1,37 @@
+# Estado local e credenciais de sessão
+data/
+logs/
+backups/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+.session-token*
+*.jsonl
+*.log
+
+# Ambientes e dependências
+node_modules/
+.venv/
+venv/
+env/
+
+# Caches e artefatos
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.tmp
+*.bak
+
+# IDE, sistema e CLIs de deploy
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.vercel/
+.railway/
+.env
+.env.*
+!.env.example
