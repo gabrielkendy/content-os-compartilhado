@@ -10,6 +10,10 @@ backups/
 *.jsonl
 *.log
 
+# Estado de runtime gerado na máquina de quem usa
+01-PROJETOS/
+02-MONITORAMENTO/
+
 # Ambientes e dependências
 node_modules/
 .venv/

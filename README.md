@@ -57,8 +57,8 @@ python app.py serve --port 8765
 
 - Banco: `data/content_os.db`
 - Logs: `logs/`
-- Projetos produzidos: `../01-PROJETOS/`
-- Método lido pelo worker: `../00-METODO/`
+- Projetos produzidos: `01-PROJETOS/` (criado em runtime)
+- Método lido pelo worker: `00-METODO/` (já vem completo neste repositório — padrão mestre de roteiro, direção visual e processo passo a passo)
 
 ## Comportamento da fila
 
@@ -126,6 +126,7 @@ expansão está documentada, mas não é parte da implementação atual.
 ## Setup para quem recebeu este repositório
 
 > Este repo é um snapshot limpo: sem histórico, sem banco, sem logs, sem credenciais.
+> O **método completo já vem incluso** na pasta `00-METODO/` — padrão mestre de roteiro, direção visual de B-rolls e o processo passo a passo com checklist de QA. Nada precisa ser criado do zero.
 
 ### 1. Dependências
 
